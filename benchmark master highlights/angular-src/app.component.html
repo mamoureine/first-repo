@@ -1,0 +1,42 @@
+<main class="app-shell">
+  <div class="topline"><a class="back-link" href="http://localhost:5173/">← All frameworks</a><span class="framework-tag">Angular · ngFor / ngIf</span></div>
+  <h1 class="app-title">Task board</h1>
+  <p class="app-subtitle">Add, edit, and remove tasks. Then run the same DOM benchmark used by every framework.</p>
+  <div class="workspace">
+    <section class="panel" aria-label="Task list">
+      <h2 class="panel-heading">Your tasks <span class="count">{{ tasks().length }} ITEMS</span></h2>
+      <form class="task-form" (ngSubmit)="addTask()">
+        <input class="field" aria-label="Task name" placeholder="What needs doing?" [(ngModel)]="name" name="newTask" />
+        <select class="field" aria-label="New task priority" [(ngModel)]="priority" name="newPriority">
+          <option *ngFor="let item of priorities" [ngValue]="item">{{ item }}</option>
+        </select>
+        <button class="primary-button" type="submit">Add task</button>
+      </form>
+      <div class="task-list">
+        <p *ngIf="tasks().length === 0" class="empty-state">Your task list is clear. Add a task or run the benchmark.</p>
+        <div *ngFor="let task of tasks(); trackBy: trackTask" class="task-row">
+          <input class="task-input" [attr.aria-label]="'Task name: ' + task.name" [ngModel]="task.name" (ngModelChange)="updateTask(task.id, { name: $event })" [name]="'task-name-' + task.id" />
+          <select class="priority-select" [attr.aria-label]="'Priority for ' + task.name" [ngModel]="task.priority" (ngModelChange)="updateTask(task.id, { priority: $event })" [name]="'task-priority-' + task.id">
+            <option *ngFor="let item of priorities" [ngValue]="item">{{ item }}</option>
+          </select>
+          <button class="delete-button" type="button" [attr.aria-label]="'Remove ' + task.name" (click)="removeTask(task.id)">Remove</button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <section class="panel">
+        <h2 class="panel-heading">DOM benchmark</h2>
+        <p class="benchmark-copy">Measures 100 / 500 / 1,000-task render, then updates and deletes 50 tasks from a 1,000-task list. Three rounds; median reported.</p>
+        <button class="primary-button" type="button" [disabled]="running" (click)="benchmark()">{{ running ? "Running…" : "Run benchmark" }}</button>
+        <p class="status" role="status">{{ status }}</p>
+      </section>
+      <section *ngIf="results().length" class="panel results">
+        <h2 class="panel-heading">Results <button class="secondary-button" type="button" (click)="exportCsv()">Export CSV</button></h2>
+        <div class="table-scroll"><table><thead><tr><th>Operation</th><th>Tasks</th><th>Median</th></tr></thead>
+          <tbody><tr *ngFor="let result of results()"><td>{{ result.operation }}</td><td>{{ result.tasks | number }}</td><td>{{ result.milliseconds.toFixed(2) }} ms</td></tr></tbody>
+        </table></div>
+      </section>
+      <a class="compare-link" href="http://localhost:5173/REPORT.md">Protocol &amp; reflection →</a>
+    </aside>
+  </div>
+</main>

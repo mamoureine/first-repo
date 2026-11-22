@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Compare DOM update performance across React, Angular, Vue, and Svelte." />
+    <title>Framework DOM benchmark</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <a class="eyebrow" href="./">FRONT-END LAB · 01</a>
+      <h1>Four frameworks.<br /><span>One to-do list.</span></h1>
+      <p class="intro">A hands-on benchmark of how popular JavaScript frameworks render, update, and remove DOM nodes.</p>
+      <section class="framework-grid" aria-label="Choose a framework">
+        <a class="framework-card" href="/react.html"><span class="framework-number">01</span><strong>React</strong><span>Component state · Virtual DOM</span><span class="arrow">↗</span></a>
+        <a class="framework-card" href="http://localhost:4300/"><span class="framework-number">02</span><strong>Angular</strong><span>Directives · Two-way binding</span><span class="arrow">↗</span></a>
+        <a class="framework-card" href="/vue.html"><span class="framework-number">03</span><strong>Vue</strong><span>Reactivity · Directives</span><span class="arrow">↗</span></a>
+        <a class="framework-card" href="/svelte.html"><span class="framework-number">04</span><strong>Svelte</strong><span>Compile-time DOM updates</span><span class="arrow">↗</span></a>
+      </section>
+      <p class="footnote">Use the same browser and machine for each run. Each app includes its own benchmark controls and CSV export.</p>
+      <a class="report-link" href="/REPORT.md">Read the benchmark protocol and reflection →</a>
+    </main>
+  </body>
+</html>

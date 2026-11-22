@@ -1,0 +1,5 @@
+Framework,Initial render 100 (ms),Initial render 500 (ms),Initial render 1000 (ms),Update 50 of 1000 (ms),Delete 50 of 1000 (ms)
+React,3.30,13.10,23.40,1.50,0.60
+Angular,4.80,26.60,54.70,2.70,48.70
+Vue,2.40,12.60,23.80,4.50,4.80
+Svelte,2.80,18.60,31.10,4.30,3.20
